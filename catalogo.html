@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo | Vereda Records</title>
+  <link rel="icon" href="img/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+  <script src="js/buscador.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+</head>
+<body>
+  <!-- ===== BANNER (arriba; en Extra Small fijo abajo con X) ===== -->
+  <div class="banner-oferta" id="bannerOferta">
+    <div class="container-fluid ancho d-flex align-items-center justify-content-center gap-2">
+      <p class="mb-0"><i class="bi bi-tag-fill"></i> <strong>Rebajas de enero:</strong> −20% en toda la segunda mano hasta el 31 de enero</p>
+      <button type="button" class="btn-close btn-close-white d-sm-none ms-auto" id="cerrarBanner" aria-label="Cerrar banner"></button>
+    </div>
+  </div>
+
+  <!-- ===== CABECERA (idéntica en todas las páginas salvo el elemento activo) ===== -->
+  <header class="cabecera sticky-top" id="cabecera">
+    <div class="container-fluid ancho cabecera-principal">
+      <a class="logo" href="index.html"><img src="img/logo.png" alt="Vereda Records"></a>
+      <form action="catalogo.html" method="get" class="buscador-cabecera d-none d-md-flex">
+        <i class="bi bi-search"></i>
+        <input type="search" name="q" placeholder="Busca entre miles de vinilos: artista, disco…" aria-label="Buscar vinilo">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="cabecera-info d-none d-lg-flex">
+        <span class="punto-abierto"></span>
+        <div><strong>Abierto hoy</strong><br><small>Alcorcón · hasta las 21:00</small></div>
+      </div>
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+    <nav class="navbar navbar-expand-lg menu">
+      <div class="container-fluid ancho">
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <form action="catalogo.html" method="get" class="buscador-cabecera d-md-none my-3">
+            <i class="bi bi-search"></i>
+            <input type="search" name="q" placeholder="Busca un vinilo" aria-label="Buscar vinilo">
+          </form>
+          <ul class="navbar-nav w-100 justify-content-between">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house"></i> Inicio</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="novedades.html" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-stars"></i> Novedades</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="novedades.html">Todas las novedades</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="novedades.html#rap">Rap</a></li>
+                <li><a class="dropdown-item" href="novedades.html#pop">Pop</a></li>
+                <li><a class="dropdown-item" href="novedades.html#indie">Indie y folk</a></li>
+                <li><a class="dropdown-item" href="novedades.html#flamenco">Flamenco urbano</a></li>
+                <li><a class="dropdown-item" href="novedades.html#rock">Rock</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="catalogo.html"><i class="bi bi-search"></i> Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="tienda.html"><i class="bi bi-shop"></i> La tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="blog.html"><i class="bi bi-journal-text"></i> Blog</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope"></i> Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="contenido">
+
+  <div class="cabecera-pagina cabecera-buscador">
+    <div class="container-fluid ancho">
+      <nav aria-label="Ruta" class="ruta"><a href="index.html">Inicio</a> <i class="bi bi-chevron-right"></i> Catálogo</nav>
+      <h1 class="titulo-pagina">Catálogo de vinilos</h1>
+      <p class="intro">Busca cualquier disco o artista y te enseñamos sus ediciones en vinilo: primeras prensas, reediciones, importaciones, LP, singles de 7" y maxis de 12". Si te interesa alguna, pídela en tienda y te la conseguimos.</p>
+    </div>
+  </div>
+
+  <main class="container-fluid ancho seccion pt-4" x-data="buscadorVinilos()">
+    <form class="buscador-grande" @submit.prevent="buscar()">
+      <i class="bi bi-search"></i>
+      <input type="search" placeholder="Ej.: Diego 900, Jeff Buckley, Phoebe Bridgers…" x-model="texto" aria-label="Artista o disco">
+      <button type="submit" class="btn btn-vereda">Buscar vinilos</button>
+    </form>
+
+    <!-- Estado inicial: lo más buscado (se ve hasta que se hace la primera búsqueda) -->
+    <section class="mas-buscado" x-show="!buscado">
+      <div class="titulo-seccion mt-5">
+        <div>
+          <h2>Lo más buscado esta semana</h2>
+          <p class="texto-suave mb-0">Pulsa un artista para ver todas sus ediciones en vinilo</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Diego%20900" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/afa6b40c-ae87-47be-8a8b-dd28f82baf61/front-500" alt="Portada de La espalda del sol, de Diego 900" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Diego 900</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Billie%20Eilish" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/02a544b3-0459-42c7-bd9c-047162e7b67a/front-500" alt="Portada de Hit Me Hard and Soft, de Billie Eilish" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Billie Eilish</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Jeff%20Buckley" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/ea29c347-696f-3165-986d-7bad1394b178/front-500" alt="Portada de Grace, de Jeff Buckley" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Jeff Buckley</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Elliott%20Smith" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/dfb85157-313b-3f5f-8739-a5162bcb6345/front-500" alt="Portada de Either/Or, de Elliott Smith" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Elliott Smith</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Phoebe%20Bridgers" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/cf75fd5a-ca84-4371-94d7-27410360f06b/front-500" alt="Portada de Punisher, de Phoebe Bridgers" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Phoebe Bridgers</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Ralphie%20Choo" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/a4a3ea49-8ece-4f3b-8440-a300e482ff5c/front-500" alt="Portada de Supernova, de Ralphie Choo" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Ralphie Choo</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Radiohead" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/b1392450-e666-3926-a536-22c65f834433/front-500" alt="Portada de OK Computer, de Radiohead" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Radiohead</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Nirvana" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef/front-500" alt="Portada de Nevermind, de Nirvana" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Nirvana</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Fleetwood%20Mac" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6/front-500" alt="Portada de Rumours, de Fleetwood Mac" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Fleetwood Mac</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Rusowsky" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/e8f7a20d-3b19-419e-9df1-935e3d581fa4/front-500" alt="Portada de DAISY, de Rusowsky" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Rusowsky</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Los%20Planetas" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/1c99d609-bebf-333f-b2f6-f699e15f402e/front-500" alt="Portada de Una semana en el motor de un autobús, de Los Planetas" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Los Planetas</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <a href="catalogo.html?q=Olivia%20Rodrigo" class="artista-buscado">
+            <img src="https://coverartarchive.org/release-group/83920a38-e749-4bbf-a7f6-8aaf77cb9475/front-500" alt="Portada de GUTS, de Olivia Rodrigo" loading="lazy" onerror="this.src='img/sin-portada.svg'">
+            <span class="artista-buscado-nombre">Olivia Rodrigo</span>
+            <span class="artista-buscado-ver">Ver sus vinilos <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estado: cargando -->
+    <div class="estado-cargando text-center py-5" x-show="cargando">
+      <div class="spinner-border" role="status"></div>
+      <p class="mt-3">Buscando vinilos…</p>
+    </div>
+
+    <!-- Estado: error -->
+    <div class="estado-error my-4" x-show="error !== '' && !cargando">
+      <i class="bi bi-exclamation-circle"></i> <span x-text="error"></span>
+    </div>
+
+    <!-- Estado: resultado -->
+    <div class="barra-resultados" x-show="vinilos.length > 0">
+      <p class="mb-0"><strong x-text="total"></strong> ediciones en vinilo · mostrando <span x-text="vinilos.length"></span></p>
+    </div>
+    <div class="row g-4" x-show="vinilos.length > 0">
+      <template x-for="vinilo in vinilos" :key="vinilo.id">
+        <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+          <article class="producto">
+            <div class="producto-imagen">
+              <img x-show="!vinilo.sinPortada" :src="vinilo.portada" :alt="'Portada de ' + vinilo.titulo" loading="lazy" @error="otraPortada(vinilo)">
+              <!-- Si ninguna edición del disco tiene portada, se dibuja una con el nombre -->
+              <div class="portada-letras" x-show="vinilo.sinPortada">
+                <span x-text="vinilo.artista"></span>
+                <strong x-text="vinilo.titulo"></strong>
+              </div>
+              <span class="sello-estado nuevo" x-text="vinilo.formato"></span>
+            </div>
+            <p class="producto-artista" x-text="vinilo.artista"></p>
+            <h3 class="producto-titulo" x-text="vinilo.titulo"></h3>
+            <p class="producto-dato" x-text="vinilo.anio + ' · ' + vinilo.pais + ' · ' + vinilo.sello"></p>
+            <a :href="vinilo.enlace" target="_blank" class="enlace-flecha small">Ficha completa <i class="bi bi-box-arrow-up-right"></i></a>
+          </article>
+        </div>
+      </template>
+    </div>
+
+    <div class="text-center my-5" x-show="!cargando && vinilos.length > 0 && vinilos.length < total">
+      <button type="button" class="btn btn-vereda-borde" @click="cargarMas()">Cargar más vinilos</button>
+    </div>
+  </main>
+  </div>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="pie">
+    <div class="pie-boletin">
+      <div class="container-fluid ancho d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+          <h3>Las novedades, antes que nadie</h3>
+          <p class="mb-0">Cada viernes te contamos qué discos han entrado en la tienda.</p>
+        </div>
+        <a href="contacto.html" class="btn btn-claro">Apúntate en la tienda <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="container-fluid ancho py-5">
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <img src="img/logo.png" alt="Vereda Records" class="logo-pie">
+          <p class="mt-3">Tienda independiente de vinilos nuevos y de segunda mano en Alcorcón, Madrid. Rap, pop, indie, folk, rock y flamenco urbano.</p>
+          <div class="redes d-flex gap-2">
+            <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://open.spotify.com" target="_blank" aria-label="Spotify"><i class="bi bi-spotify"></i></a>
+            <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="https://www.tiktok.com" target="_blank" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Vinilos</h5>
+          <ul>
+            <li><a href="novedades.html">Novedades</a></li>
+            <li><a href="novedades.html#rap">Rap</a></li>
+            <li><a href="novedades.html#indie">Indie</a></li>
+            <li><a href="novedades.html#flamenco">Flamenco</a></li>
+            <li><a href="catalogo.html">Buscador</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Vereda</h5>
+          <ul>
+            <li><a href="tienda.html">La tienda</a></li>
+            <li><a href="tienda.html#eventos">Eventos</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-4">
+          <h5>Visítanos</h5>
+          <p class="mb-1"><i class="bi bi-geo-alt"></i> Calle Mayor, Alcorcón, Madrid</p>
+          <p class="mb-1"><i class="bi bi-clock"></i> Martes a sábado: 11:00 – 21:00</p>
+          <p class="mb-1"><i class="bi bi-clock"></i> Domingo: 11:00 – 15:00 · Lunes cerrado</p>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0">&copy; 2027 Vereda Records · Práctica final de Desarrollo Web</p>
+    </div>
+  </footer>
+
+  <!-- ===== AVISO DE COOKIES (modal que no se puede cerrar sin aceptar) ===== -->
+  <div class="modal fade" id="modalCookies" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="tituloCookies" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-4 p-md-5 text-center">
+          <img src="img/logo.png" alt="" class="logo-modal">
+          <h5 class="mt-4" id="tituloCookies">Antes de rebuscar entre nuestros discos</h5>
+          <p>Usamos una única cookie propia para recordar que has aceptado este aviso durante un año. No usamos cookies publicitarias ni compartimos tus datos.</p>
+          <button type="button" class="btn btn-vereda" id="botonAceptarCookies">Aceptar cookies</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/cookies.js"></script>
+  <script src="js/banner.js"></script>
+  <script src="js/cabecera.js"></script>
+</body>
+</html>
