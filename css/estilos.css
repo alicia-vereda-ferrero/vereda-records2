@@ -1,8 +1,3 @@
-/* =========================================================
-   Vereda Records
-   Tienda de discos online y física: blanco, portadas grandes,
-   filas horizontales de discos y un acento verde azulado.
-   ========================================================= */
 :root {
   --texto: #1b1b1b;
   --gris: #74716c;
@@ -14,7 +9,6 @@
   --ancho-tarjeta-fila: 230px;
 }
 
-/* ===== Base ===== */
 body {
   min-height: 3000px;
   display: flex;
@@ -45,7 +39,6 @@ a {
   padding-bottom: 3.5rem;
 }
 
-/* ===== Banner ===== */
 .banner-oferta {
   background-color: var(--oscuro);
   color: #fff;
@@ -58,7 +51,6 @@ a {
   color: var(--acento);
 }
 
-/* En Extra Small el banner se queda fijo abajo y se cierra con la X */
 @media (max-width: 575.98px) {
   .banner-oferta {
     position: fixed;
@@ -71,7 +63,6 @@ a {
   }
 }
 
-/* ===== Cabecera ===== */
 .cabecera {
   background-color: #fff;
   border-bottom: 1px solid var(--linea);
@@ -96,7 +87,6 @@ a {
   transform: rotate(-3deg);
 }
 
-/* Al bajar por la página la cabecera se compacta */
 .cabecera.compacta {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
 }
@@ -170,7 +160,6 @@ a {
   color: var(--gris);
 }
 
-/* Punto verde que "late" para indicar que la tienda está abierta */
 .punto-abierto {
   width: 10px;
   height: 10px;
@@ -198,7 +187,6 @@ a {
   box-shadow: none;
 }
 
-/* ===== Menú ===== */
 .menu {
   padding: 0;
   border-top: 1px solid var(--linea);
@@ -220,7 +208,6 @@ a {
   transition: transform 0.3s;
 }
 
-/* Línea que crece debajo del enlace al pasar el ratón */
 .menu .nav-link::before {
   content: "";
   position: absolute;
@@ -247,7 +234,6 @@ a {
   transform: scaleX(1);
 }
 
-/* Página activa */
 .menu .nav-link.active {
   color: var(--acento);
 }
@@ -281,7 +267,6 @@ a {
   }
 }
 
-/* ===== Carrusel (100% del viewport) ===== */
 .carrusel-completo .carousel-item {
   height: 100vh;
 }
@@ -291,7 +276,6 @@ a {
   object-fit: cover;
 }
 
-/* Degradado para que el texto se lea siempre */
 .carrusel-completo .carousel-item::after {
   content: "";
   position: absolute;
@@ -352,7 +336,6 @@ a {
   }
 }
 
-/* ===== Títulos de sección ===== */
 .titulo-seccion {
   display: flex;
   align-items: flex-end;
@@ -398,7 +381,6 @@ a {
   transform: translateX(4px);
 }
 
-/* ===== Cabecera de las páginas interiores ===== */
 .cabecera-pagina {
   background-color: var(--fondo-suave);
   padding: 2.5rem 0 2.2rem;
@@ -435,7 +417,6 @@ a {
   margin: 0;
 }
 
-/* ===== Géneros (fila horizontal) ===== */
 .generos {
   display: grid;
   grid-auto-flow: column;
@@ -495,7 +476,6 @@ a {
   opacity: 0.85;
 }
 
-/* ===== Filas horizontales de discos ===== */
 .fila-envoltorio {
   position: relative;
 }
@@ -548,7 +528,6 @@ a {
   :root { --ancho-tarjeta-fila: 160px; }
 }
 
-/* ===== Tarjetas de producto ===== */
 .producto {
   text-align: center;
 }
@@ -590,7 +569,6 @@ a {
 .sello-estado.segunda { background-color: var(--texto); }
 .sello-estado.reedicion { background-color: #c0672b; }
 
-/* Botón de vista rápida que sube al pasar el ratón */
 .boton-vista-rapida {
   position: absolute;
   left: 10px;
@@ -654,7 +632,6 @@ a {
   margin-bottom: 0.3rem;
 }
 
-/* ===== Botón de guardar ===== */
 .boton-guardar {
   position: absolute;
   top: 8px;
@@ -679,7 +656,6 @@ a {
   color: #fff;
 }
 
-/* ===== Disco de la semana ===== */
 .banner-semana {
   display: grid;
   grid-template-columns: minmax(280px, 440px) 1fr;
@@ -748,12 +724,10 @@ a {
   }
 }
 
-/* ===== Sección oscura ===== */
 .seccion-oscura {
   background-color: var(--fondo-suave);
 }
 
-/* ===== Blog en portada ===== */
 .articulo {
   display: block;
   color: var(--texto);
@@ -848,7 +822,6 @@ a {
   margin-bottom: 0.3rem;
 }
 
-/* ===== Ventajas ===== */
 .ventajas {
   border-top: 1px solid var(--linea);
   padding: 2.5rem 0;
@@ -876,7 +849,6 @@ a {
   margin: 0;
 }
 
-/* ===== Botones ===== */
 .btn-vereda {
   background-color: var(--acento);
   color: #fff;
@@ -921,7 +893,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* ===== Página de Novedades ===== */
 .filtros-lateral {
   position: sticky;
   top: 170px;
@@ -1020,7 +991,6 @@ a {
   width: auto;
 }
 
-/* ===== Catálogo ===== */
 .buscador-grande {
   position: relative;
   display: flex;
@@ -1087,7 +1057,6 @@ a {
   border-radius: 6px;
 }
 
-/* ===== La tienda ===== */
 .cifras strong {
   display: block;
   font-family: "Anton", Impact, sans-serif;
@@ -1102,7 +1071,6 @@ a {
   font-size: 0.9rem;
 }
 
-/* Galería en mosaico, hecha solo con CSS Grid */
 .galeria-mosaico {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1236,7 +1204,6 @@ a {
   }
 }
 
-/* ===== Vídeos e imágenes con texto ===== */
 .bloque-multimedia {
   padding: 2.5rem 0;
   border-bottom: 1px solid var(--linea);
@@ -1267,7 +1234,6 @@ a {
   border-radius: 12px;
 }
 
-/* ===== Contacto ===== */
 .form-floating > .form-control {
   border: 2px solid var(--linea);
   background-color: var(--fondo-suave);
@@ -1328,7 +1294,6 @@ a {
   font-size: 1.3rem;
 }
 
-/* ===== Modales ===== */
 .modal-content {
   border: none;
   border-radius: 14px;
@@ -1392,7 +1357,6 @@ a {
   margin-right: 0.3rem;
 }
 
-/* ===== Pie ===== */
 .pie {
   background-color: var(--oscuro);
   color: #bdb8b0;
@@ -1469,14 +1433,12 @@ a {
   transform: translateY(-3px);
 }
 
-/* ===== Ancho de página: aprovecha pantallas anchas en horizontal ===== */
 .ancho {
   max-width: 1760px;
   padding-left: clamp(1rem, 4vw, 4.5rem);
   padding-right: clamp(1rem, 4vw, 4.5rem);
 }
 
-/* En pantallas Full HD la galería y las filas muestran más contenido */
 @media (min-width: 1400px) {
   :root { --ancho-tarjeta-fila: 250px; }
 
@@ -1504,7 +1466,6 @@ a {
   }
 }
 
-/* ===== Catálogo: lo más buscado (antes de buscar) ===== */
 .artista-buscado {
   display: block;
   color: #111;
@@ -1539,7 +1500,6 @@ a {
   color: #666;
 }
 
-/* Portada dibujada cuando un disco no tiene ninguna portada */
 .portada-letras {
   aspect-ratio: 1 / 1;
   display: flex;
