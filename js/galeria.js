@@ -1,7 +1,3 @@
-// ===== Galería sin librerías =====
-// Al pulsar una miniatura se abre el modal con la imagen grande.
-// Los botones permiten pasar a la anterior o a la siguiente.
-
 let imagenesGaleria;
 let posicionActual = 0;
 

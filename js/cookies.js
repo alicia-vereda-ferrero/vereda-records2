@@ -1,6 +1,5 @@
-// ===== Aviso de cookies =====
-// Se guarda una cookie "cookiesAceptadas" durante un año.
-// Mientras no exista, el modal (con fondo estático) impide usar la página.
+//se guarda una cookie "cookiesAceptadas" durante un año.
+//mientras no exista, impide usar la página.
 
 function existeCookie(nombre) {
   let cookies = document.cookie.split("; ");
@@ -14,7 +13,7 @@ function existeCookie(nombre) {
 }
 
 function aceptarCookies() {
-  // max-age en segundos: 60 * 60 * 24 * 365 = un año
+  // max-age en segundos: 60 * 60 * 24 * 365 =1 año
   document.cookie = "cookiesAceptadas=si; max-age=31536000; path=/";
 }
 

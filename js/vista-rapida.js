@@ -1,9 +1,7 @@
-// ===== Vista rápida de un disco =====
 // Al pulsar "Vista rápida" se rellena el modal con los datos
-// que hay en los atributos data-* de la tarjeta del disco.
 
 function abrirVistaRapida() {
-  // El botón está dentro de .producto-imagen, que está dentro de .producto
+  //el botón está dentro de .producto-imagen, que está dentro de .producto
   let tarjeta = this.parentElement.parentElement;
   let imagen = tarjeta.querySelector("img");
   let artista = tarjeta.getAttribute("data-artista");

@@ -1,6 +1,4 @@
-// ===== Validación del formulario de contacto =====
-// Si un campo está vacío o es incorrecto, se pone el borde en rojo
-// y se muestra un mensaje en rojo debajo.
+//si un campo está vacío o es incorrecto, se pone el borde en rojo y se muestra un mensaje en rojo debajo.
 
 function marcarError(campo, mensaje) {
   campo.style.borderColor = "red";

@@ -1,6 +1,5 @@
-// ===== Novedades: filtros por género, orden y botón de guardar =====
 
-// Enseña solo los discos del género elegido ("todos" enseña todos)
+//enseña solo los discos del género elegido ("todos" enseña todos)
 function filtrar(genero) {
   let tarjetas = document.querySelectorAll(".tarjeta-disco");
   let visibles = 0;
@@ -15,7 +14,7 @@ function filtrar(genero) {
   }
   document.getElementById("numeroResultados").textContent = visibles;
 
-  // Se marca el botón del género elegido
+  //se marca el botón del género elegido
   let botones = document.querySelectorAll(".filtro-genero");
   for (let i = 0; i < botones.length; i++) {
     if (botones[i].getAttribute("data-genero") === genero) {
@@ -26,18 +25,18 @@ function filtrar(genero) {
   }
 }
 
-// Pasa "29,90" a 29.9 para poder comparar precios
+//pasa "29,90" a 29.9 para poder comparar precios
 function leerPrecio(tarjeta) {
   return Number(tarjeta.getAttribute("data-precio").replace(",", "."));
 }
 
-// Ordena las tarjetas según lo elegido en el desplegable
+// ordena las tarjetas según lo elegido en el desplegable
 function ordenar() {
   let criterio = document.getElementById("orden").value;
   let rejilla = document.getElementById("rejillaDiscos");
   let tarjetas = rejilla.querySelectorAll(".tarjeta-disco");
 
-  // Se copian las tarjetas a un array normal para poder ordenarlo
+  // se copian las tarjetas a un array normal para poder ordenarlo
   let lista = [];
   for (let i = 0; i < tarjetas.length; i++) {
     lista.push(tarjetas[i]);
@@ -61,7 +60,7 @@ function ordenar() {
   }
 }
 
-// Corazón: guarda o quita el disco y actualiza el contador
+// guarda o quita el disco y actualiza el contador
 function pulsarGuardar() {
   let icono = this.querySelector("i");
 
@@ -79,7 +78,7 @@ function pulsarGuardar() {
   document.getElementById("numeroGuardados").textContent = guardados.length;
 }
 
-// Lee el género que viene en la dirección (novedades.html#rap)
+// lee el género que viene en la dirección (novedades.html#rap)
 function filtrarPorDireccion() {
   let genero = window.location.hash.substring(1);
   if (genero === "") {
@@ -106,6 +105,6 @@ function inicioNovedades() {
   filtrarPorDireccion();
 }
 
-// Si se elige otro género en el menú estando ya en Novedades
+// si se elige otro género en el menú estando ya en Novedades
 window.addEventListener("hashchange", filtrarPorDireccion);
 document.addEventListener("DOMContentLoaded", inicioNovedades);

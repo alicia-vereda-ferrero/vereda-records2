@@ -1,10 +1,8 @@
-// ===== Buscador de vinilos con Alpine.js =====
+//Buscador de vinilos con Alpine.js
 // Usa la API pública de MusicBrainz con fetch() y busca SOLO ediciones en vinilo.
 // Tiene tres estados: cargando, resultado y error.
-// MusicBrainz a veces contesta "ocupado" (error 503). Por eso, si pasa,
-// se espera un poco con setTimeout y se vuelve a pedir (hasta 6 intentos).
-// Portadas: primero se prueba la de esa edición; si no hay, la del disco
-// (cualquier otra edición); y si tampoco, se dibuja una con el título.
+// IMPOTANTE: MusicBrainz a veces contesta "ocupado" (error 503). Por eso, si pasa, se espera un poco con setTimeout y se vuelve a pedir (hasta 6 intentos).
+// Portadas: primero se prueba la de esa edición; si no hay, la del disco, (cualquier otra edición); y si tampoco, se dibuja una con el título.
 
 function buscadorVinilos() {
   return {
@@ -18,7 +16,6 @@ function buscadorVinilos() {
     porPagina: 24,
     intentos: 0,
 
-    // Si se llega con catalogo.html?q=... se busca directamente
     init() {
       let parametros = new URLSearchParams(window.location.search);
       let q = parametros.get("q");
@@ -40,7 +37,7 @@ function buscadorVinilos() {
     },
 
     pedir() {
-      // Se quitan las comillas para no romper la búsqueda
+      //se quitan las comillas para no romper la búsqueda
       let limpio = this.texto.trim().replaceAll('"', "");
 
       if (limpio === "") {
@@ -53,7 +50,7 @@ function buscadorVinilos() {
       this.cargando = true;
       this.error = "";
 
-      // Se busca por título o por artista, y solo en formatos de vinilo
+      //se busca por título o por artista, y solo en formatos de vinilo
       let consulta = '(release:"' + limpio + '" OR artist:"' + limpio + '") AND ' +
                      '(format:"Vinyl" OR format:"12\\" Vinyl" OR format:"7\\" Vinyl" OR format:"10\\" Vinyl")';
 
@@ -79,7 +76,7 @@ function buscadorVinilos() {
         })
         .then((datos) => {
           if (datos === null) {
-            return; // se está reintentando, el spinner sigue
+            return; //se está reintentando, el spinner sigue
           }
           this.intentos = 0;
           this.total = datos.count;
@@ -98,7 +95,7 @@ function buscadorVinilos() {
         });
     },
 
-    // Se llama cuando una portada no carga
+    //se llama cuando una portada no carga
     otraPortada(vinilo) {
       if (vinilo.portadaDisco !== "" && vinilo.portada !== vinilo.portadaDisco) {
         vinilo.portada = vinilo.portadaDisco;
@@ -107,7 +104,7 @@ function buscadorVinilos() {
       }
     },
 
-    // Se sacan los datos que se enseñan en cada tarjeta
+    //se sacan los datos que se enseñan en cada tarjeta
     preparar(disco) {
       let artista = "Artista desconocido";
       if (disco["artist-credit"] && disco["artist-credit"].length > 0) {
@@ -137,7 +134,7 @@ function buscadorVinilos() {
         pais = disco.country;
       }
 
-      // Portada del disco en general (sirve la de cualquier edición)
+      //portada del disco en general (sirve la de cualquier edición)
       let portadaDisco = "";
       if (disco["release-group"]) {
         portadaDisco = "https://coverartarchive.org/release-group/" + disco["release-group"].id + "/front-250";

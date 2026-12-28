@@ -1,5 +1,4 @@
-// ===== Vídeos que se reproducen al verse en pantalla =====
-// Cada vez que se hace scroll se comprueba si el vídeo está dentro de la ventana.
+//cada vez que se hace scroll se comprueba si el vídeo está dentro de la ventana.
 
 function comprobarVideos() {
   let videos = document.querySelectorAll(".video-scroll");
